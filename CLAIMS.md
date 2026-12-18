@@ -5,7 +5,7 @@ The [supplement](Supplement_Correct_Decisions_Incorrect_Diagnostic_Reports.pdf) 
 ## Shared accounting and the component test
 
 - [JobStatus.java](aosp-source/frameworks-base/JobStatus.android-17.0.0_r1.java) contains the reason mapping, shared-start overwrite, enqueue fallback, getter and eligibility check.
-- [JobStatusTest.java](aosp-source/frameworks-base/JobStatusTest.android-17.0.0_r1.java) contains the seven upstream tests inspected by name. The [component patch](aosp-source/frameworks-base/monotonicity.diff) adds one separate characterization test.
+- [JobStatusTest.java](aosp-source/frameworks-base/JobStatusTest.android-17.0.0_r1.java) contains the seven upstream tests we inspected, whose names contain `PendingJobReasonStats`. The [component patch](aosp-source/frameworks-base/monotonicity.diff) adds one separate characterization test.
 - The [executed component evidence](component-tests/) contains the APK, source and test results. The explicit comparison uses 9 and 1 ms. The test separately checks 10 ms immediately before the overwrite and 1 ms afterward. Run `make verify-deep` to verify the archive and its source copies.
 
 ## Source-derived results

@@ -19,7 +19,7 @@ Both license files are byte-exact copies of the canonical upstream texts.
 Apache-2.0 is the upstream AOSP license, so the project-authored code and the
 pinned AOSP source under `aosp-source/` combine without a compatibility
 boundary. Attribution under CC-BY-4.0 is satisfied by citing the accompanying
-article and the archived artifact release; `CITATION.cff` records that metadata.
+article and the archived artifact release. `CITATION.cff` describes only the artifact.
 
 These licenses are declared here rather than in per-file headers. The verifier
 compares the maintained scripts and probe sources with the executed snapshot

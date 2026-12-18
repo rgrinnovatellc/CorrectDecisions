@@ -2,7 +2,7 @@
 
 This guide separates validation of the retained evidence from an independent
 rerun. The first two workflows are lightweight and deterministic. A full AOSP
-build and emulator campaign are optional, expensive, and produce **new**
+build and emulator campaign are optional and expensive, and they produce **new**
 evidence; they must never overwrite the retained campaign.
 
 ## 1. Requirements
@@ -147,11 +147,12 @@ patch, diff, and resource file are under `aosp-source/`.
 
 ## 4. Build the emulator image
 
-Use a dedicated output directory and the recorded product metadata:
+Use a dedicated output directory and the recorded product metadata. Keep `OUT_DIR`
+relative, as in the recorded build; an attempt with an absolute path failed:
 
 ```bash
 cd "$AOSP_ROOT"
-export OUT_DIR="$AOSP_ROOT/out-cp2a-appstandby"
+export OUT_DIR=out-cp2a-appstandby
 export BUILD_USERNAME=lostboundaries
 export BUILD_NUMBER=lostboundaries-r1-as
 export BOARD_EMULATOR_DYNAMIC_PARTITIONS_SIZE=2147483648
@@ -167,7 +168,7 @@ test "${PIPESTATUS[0]}" -eq 0
 The package is written to:
 
 ```text
-$OUT_DIR/target/product/emu64x/sdk-repo-linux-system-images.zip
+$AOSP_ROOT/$OUT_DIR/target/product/emu64x/sdk-repo-linux-system-images.zip
 ```
 
 The public package retains the evaluated ZIP digest and member hashes under
@@ -219,7 +220,7 @@ the new plan will identify and hash:
 
 ```bash
 cd "$ARTIFACT_ROOT"
-export PRODUCT_OUT="$OUT_DIR/target/product/emu64x"
+export PRODUCT_OUT="$AOSP_ROOT/$OUT_DIR/target/product/emu64x"
 export ADB="$ANDROID_SDK_ROOT/platform-tools/adb"
 export EMULATOR="$AOSP_ROOT/prebuilts/android-emulator/linux-x86_64/emulator"
 export SERIAL=emulator-5584
@@ -237,8 +238,10 @@ python3 -B harness/create_cp2a_campaign.py \
   --adb "$ADB"
 ```
 
-Plan creation fails on an unexpected source, build, image, runtime tool, or
-destination. After it succeeds:
+Plan creation fails on an unexpected source, build, image or destination, or on a
+missing runtime tool. Unlike the comparison in Section 3, it requires the exact
+configured manifest SHA-256 from Section 2, so a `repo` version that writes the
+XML differently fails here. After it succeeds:
 
 ```bash
 make HARNESS_CAMPAIGN_PLAN="$CAMPAIGN_PLAN" \
@@ -270,7 +273,8 @@ Verify the retained [component evidence](component-tests/README.md) first.
 For a new execution, repeat the plan creation and launch steps above with
 a new identifier and a wiped CP2A emulator. Do this before applying the
 test patch so the plan sees the pristine framework. Use a clean branch
-for the one added test. Leave production JobStatus.java unchanged.
+for the one added test. Leave production JobStatus.java unchanged. The first
+`atest` command builds the patched test; the other two install and run it.
 
 ```bash
 cd "$AOSP_ROOT/frameworks/base"
@@ -281,6 +285,10 @@ git apply "$patch_file"
 git diff --check
 
 cd "$AOSP_ROOT"
+TF_PREPARER_INCREMENTAL_SETUP=false atest -b \
+  FrameworksMockingServicesTests_com_android_server_job:\
+com.android.server.job.controllers.JobStatusTest
+
 TF_PREPARER_INCREMENTAL_SETUP=false atest -i -t -s "$SERIAL" \
   FrameworksMockingServicesTests_com_android_server_job:\
 com.android.server.job.controllers.JobStatusTest#\
@@ -291,7 +299,7 @@ TF_PREPARER_INCREMENTAL_SETUP=false atest -i -t -s "$SERIAL" \
 com.android.server.job.controllers.JobStatusTest
 ```
 
-Stop the emulator from the artifact root after the two invocations.
+Stop the emulator from the artifact root after the two test runs.
 
 ```bash
 cd "$ARTIFACT_ROOT"
@@ -299,5 +307,5 @@ make HARNESS_CAMPAIGN_PLAN="$CAMPAIGN_PLAN" \
      HARNESS_SERIAL="$SERIAL" campaign-stop
 ```
 
-The two invocations run the same test variant on a separate boot from the
+The two test runs use the same test variant on a separate boot from the
 public API experiment. Keep the new results separate from the original archive.

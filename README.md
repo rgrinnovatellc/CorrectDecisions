@@ -18,6 +18,7 @@ Use Linux with Git, Git LFS, GNU Make, GNU tar and Python 3.12 or newer. The che
 
 - `make verify-deep` checks the release inventory, the sealed campaign, the probe APK and sources, the pinned Android files and the component test's own evidence bundle.
 - `make reanalyze` recomputes 28 checks for each of 31 attempts and compares four regenerated outputs byte for byte with the archived CSV files.
+- `make all` runs both.
 
 Run these commands on a clean copy. A new build or campaign adds files outside the release inventory. Follow [the reproduction guide](REPRODUCE.md) in a separate working copy for new experiments.
 
@@ -33,6 +34,6 @@ Run these commands on a clean copy. A new build or campaign adds files outside t
 
 The component test recorded a decrease from 10 ms to 1 ms under a test clock. The public API experiment measured the overcount after both battery waits ended. It included 30 qualifying attempts on one configured emulator boot. Attempt 15 remains in the dataset with its 2 ms baseline.
 
-The public repository includes the recorded image and member hashes. A fresh emulator campaign requires the complete Android build output. The retained records include original build paths and emulator identifiers.
+The public repository includes the recorded hashes of the emulator image and its ZIP members, but not the image itself. A fresh emulator campaign requires the complete Android build output. The retained records include original build paths and emulator identifiers.
 
 See [licensing and attribution](LICENSES/README.md) for the project code, data, documentation and upstream material.
