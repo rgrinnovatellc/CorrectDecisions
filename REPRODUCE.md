@@ -11,10 +11,11 @@ evidence; they must never overwrite the retained campaign.
 
 A fresh GitHub clone requires Git and Git LFS. Once it is materialized, use a
 Linux host with Git, GNU Make, Python 3.12 or newer, and GNU `tar`. Neither AOSP,
-an Android SDK, nor an emulator is needed. Allow at least 2.5 GB of free space
-for a normal materialized Git LFS clone, its local LFS object cache, and
-temporary verification and reanalysis files. The materialized working tree
-is about 107 MB for the public package or 1.03 GB with the local image ZIP.
+an Android SDK, nor an emulator is needed. Allow at least 500 MB of free space
+for the public package, or 2.5 GB with the local image ZIP. This covers a normal
+materialized Git LFS clone, its local LFS object cache, and temporary
+verification and reanalysis files. The materialized working tree is about
+107 MB for the public package or 1.03 GB with the local image ZIP.
 
 ```bash
 git lfs install
@@ -28,9 +29,10 @@ reported-decrease bundle, the probe APK, the image provenance records, and the
 corresponding source copies. If the local package includes `aosp-image/`, it
 also checks the exact ZIP and its 20 members. In a temporary directory,
 `reanalyze` runs the archived analysis code to reproduce all 28 stored analysis
-predicates for each attempt, then recomputes the selected cohort, statistics,
-endpoint-allowance sensitivity, and manuscript table cells. It compares all
-four generated outputs byte-for-byte with the sealed copies.
+predicates for each attempt, then recomputes the table of qualifying attempts,
+its statistics, the endpoint-allowance sensitivity, and the values for the
+supplement's results table. It compares all four generated outputs
+byte-for-byte with the sealed copies.
 
 ### Full AOSP build and end-to-end rerun
 
@@ -256,8 +258,8 @@ make HARNESS_CAMPAIGN_PLAN="$CAMPAIGN_PLAN" campaign-outputs
 make HARNESS_CAMPAIGN_PLAN="$CAMPAIGN_PLAN" campaign-seal
 ```
 
-The fixed selection rule retains every attempt until 30 protocol-qualified
-traces are collected or 40 attempts have run; result-check outcomes do not
+The fixed selection rule retains every attempt until 30 qualifying
+attempts are collected or 40 attempts have run; result-check outcomes do not
 control qualification or stopping. Preserve an incomplete campaign for
 diagnosis. Never delete a nonqualifying attempt, reuse an identifier, modify
 the sealed campaign, or substitute a new run for the paper's evidence.

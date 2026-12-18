@@ -31,7 +31,7 @@ Run these commands on a clean copy. A new build or campaign adds files outside t
 | [Component test](component-tests/) | Executed Android 17 r1 test, APK, results and internal verifier |
 | [Android source inputs](aosp-source/) | Pinned source files, manifests, product configuration change and test patch |
 
-The component test recorded a decrease from 10 ms to 1 ms under a test clock. The public API experiment measured the over-count after both battery waits ended. It included 30 qualifying attempts on one configured emulator boot. Attempt 15 remains in the dataset with its 2 ms baseline.
+The component test recorded a decrease from 10 ms to 1 ms under a test clock. The public API experiment measured the overcount after both battery waits ended. It included 30 qualifying attempts on one configured emulator boot. Attempt 15 remains in the dataset with its 2 ms baseline.
 
 The public repository includes the recorded image and member hashes. A fresh emulator campaign requires the complete Android build output. The retained records include original build paths and emulator identifiers.
 

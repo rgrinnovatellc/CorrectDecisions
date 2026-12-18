@@ -4,8 +4,11 @@ PYTHON3 ?= python3
 HARNESS_SERIAL ?= emulator-5584
 HARNESS_CAMPAIGN_PLAN ?=
 
-.PHONY: verify verify-deep reanalyze reanalyze-deep \
+.PHONY: all verify verify-deep reanalyze reanalyze-deep \
 	campaign-launch campaign-run campaign-stop campaign-outputs campaign-seal
+
+# Run every offline check: package, evidence, then the recomputed results.
+all: verify-deep reanalyze
 
 verify:
 	PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) -I verify_artifacts.py

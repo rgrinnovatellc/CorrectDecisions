@@ -5,7 +5,7 @@ to interpret, the pinned AOSP checkout. It is deliberately not a copy of the
 entire AOSP tree. The resolved manifests identify every project and revision so
 the full source can be obtained from AOSP.
 
-## Pinned source cited by the manuscript
+## Pinned source behind the paper and supplement
 
 The complete files below are byte-identical snapshots from the pinned
 `frameworks/base` revision
